@@ -2,18 +2,26 @@ import "./globals.css";
 import { bricolage, dmSans, jetbrainsMono } from "../utils/fonts";
 import BackToTop from "./components/BackToTop";
 import EasterEggs from "./components/EasterEggs";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import {
+  siteDescription,
+  siteName,
+  siteTitle,
+  siteUrl,
+  twitterHandle,
+} from "../utils/site";
+
+export const viewport: Viewport = {
+  themeColor: "#fff5f8",
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com"
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Yuval Shalom - Frontend Developer",
-    template: "%s | Yuval Shalom",
+    default: siteTitle,
+    template: `%s | ${siteName}`,
   },
-  description:
-    "Frontend Developer with 5 years of experience building sports data dashboards, payment systems, and web applications. Specialized in Angular, NgRx, React, and real-time data applications.",
+  description: siteDescription,
   keywords: [
     "Frontend Developer",
     "Angular Developer",
@@ -28,26 +36,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com",
-    title: "Yuval Shalom - Frontend Developer",
-    description:
-      "Frontend Developer specializing in Angular, React, and sports data visualization. Building high-performance web applications with modern technologies.",
-    siteName: "Yuval Shalom Portfolio",
-    images: [
-      {
-        url: "/assets/images/profile-picture.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Yuval Shalom - Frontend Developer",
-      },
-    ],
+    url: siteUrl,
+    title: siteTitle,
+    description: siteDescription,
+    siteName,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yuval Shalom - Frontend Developer",
-    description:
-      "Frontend Developer specializing in Angular, React, and sports data visualization.",
-    images: ["/assets/images/profile-picture.jpg"],
+    title: siteTitle,
+    description: siteDescription,
+    creator: twitterHandle,
   },
   robots: {
     index: true,

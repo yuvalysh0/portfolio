@@ -1,24 +1,12 @@
-import { MetadataRoute } from "next";
-import { projects } from "../utils/projects";
+import type { MetadataRoute } from "next";
+import { publishedProjects } from "../utils/projects";
+import { siteUrl } from "../utils/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com";
-
-  const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 1,
-    },
+  return [
+    { url: siteUrl },
+    ...publishedProjects.map((project) => ({
+      url: `${siteUrl}/projects/${project.id}`,
+    })),
   ];
-
-  const projectPages = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...projectPages];
 }

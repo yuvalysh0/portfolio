@@ -1,0 +1,1 @@
+Yuval Shalom, frontend developer at LSports building real-time interfaces with Angular, React and Next.js

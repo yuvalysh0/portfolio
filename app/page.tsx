@@ -7,19 +7,22 @@ import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Footer from "./components/layout/Footer";
 import NavBar from "./components/layout/NavBar";
+import type { Metadata } from "next";
+import { siteDescription, siteName, siteUrl } from "../utils/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
-  const structuredData = {
-    "@context": "https://schema.org",
+  const person = {
     "@type": "Person",
-    name: "Yuval Shalom",
+    "@id": `${siteUrl}/#person`,
+    name: siteName,
     jobTitle: "Frontend Developer",
-    description:
-      "Frontend Developer with 5 years of experience building real-time risk-management platforms, sports data dashboards, and web applications.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com",
-    image: `${
-      process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com"
-    }/assets/images/profile-picture.jpg`,
+    description: siteDescription,
+    url: siteUrl,
+    image: `${siteUrl}/assets/images/yuval-hero.jpg`,
     sameAs: [
       "https://www.linkedin.com/in/yuvalshalom/",
       "https://x.com/yuvalysh0",
@@ -43,6 +46,20 @@ export default function Home() {
       "@type": "Organization",
       name: "LSports",
     },
+  };
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      person,
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: siteName,
+        url: siteUrl,
+        publisher: { "@id": `${siteUrl}/#person` },
+      },
+    ],
   };
 
   return (
