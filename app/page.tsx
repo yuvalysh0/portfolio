@@ -1,12 +1,12 @@
 import AboutMe from "./components/AboutMe";
-import Hero from "./components/Hero";
-import Experience from "./components/Experience";
-import Footer from "./components/layout/Footer";
+import AtAGlance from "./components/AtAGlance";
 import Contact from "./components/Contact";
+import CurrentRole from "./components/CurrentRole";
+import Experience from "./components/Experience";
+import Hero from "./components/Hero";
 import Projects from "./components/Projects";
-import Statistics from "./components/Statistics";
-import Testimonials from "./components/Testimonials";
-import GitHubActivity from "./components/GitHubActivity";
+import Footer from "./components/layout/Footer";
+import NavBar from "./components/layout/NavBar";
 
 export default function Home() {
   const structuredData = {
@@ -46,20 +46,22 @@ export default function Home() {
   };
 
   return (
-    <>
+    <div className="overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <Hero />
-      <AboutMe />
-      <Statistics />
-      <Experience />
-      <Projects />
-      <GitHubActivity />
-      <Testimonials />
-      <Contact />
+      <NavBar />
+      <main>
+        <Hero />
+        <AtAGlance />
+        <CurrentRole />
+        <Projects />
+        <Experience />
+        <AboutMe />
+        <Contact />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }

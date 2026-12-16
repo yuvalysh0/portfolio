@@ -1,7 +1,5 @@
 import "./globals.css";
-import { poppins } from "../utils/fonts";
-import LayoutWrapper from "./components/layout/LayoutWrapper";
-import LoadingScreen from "./components/LoadingScreen";
+import { bricolage, dmSans, jetbrainsMono } from "../utils/fonts";
 import BackToTop from "./components/BackToTop";
 import EasterEggs from "./components/EasterEggs";
 import type { Metadata } from "next";
@@ -73,29 +71,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="portfolio-light" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const theme = localStorage.getItem('theme') || 
-                  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'portfolio-dark' : 'portfolio-light');
-                document.documentElement.setAttribute('data-theme', theme);
-              })();
-            `,
-          }}
-        />
-      </head>
-      <body className={poppins.className} suppressHydrationWarning>
-        <LoadingScreen />
+    <html
+      lang="en"
+      data-theme="portfolio-light"
+      className={`${bricolage.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body
+        className="bg-paper font-sans text-ink antialiased"
+        suppressHydrationWarning
+      >
         <BackToTop />
         <EasterEggs />
-        <main className="flex flex-col md:flex-row relative w-full min-h-screen">
-          <section className="w-full md:w-7/12 flex flex-col">
-            <LayoutWrapper>{children}</LayoutWrapper>
-          </section>
-        </main>
+        {children}
       </body>
     </html>
   );

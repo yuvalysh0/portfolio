@@ -1,12 +1,19 @@
-import { Inter, Poppins, Playfair_Display } from 'next/font/google';
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 
-export const inter = Inter({ subsets: ['latin'] });
-
-export const poppins = Poppins({
-  weight: ['300', '400', '700', '900'],
-  subsets: ['latin'],
+export const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
 });
-export const playfair = Playfair_Display({
-  weight: ['400', '700'],
-  subsets: ['latin'],
+
+export const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });

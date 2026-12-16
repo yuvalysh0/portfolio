@@ -31,7 +31,7 @@ export default function BackToTop() {
       {isVisible && (
         <motion.button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:shadow-2xl"
+          className="fixed bottom-8 right-8 z-50 p-4 rounded-full border-2 border-ink bg-accent text-ink shadow-[3px_3px_0_var(--color-ink)]"
           initial={{ opacity: 0, scale: 0, y: 100 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0, y: 100 }}
@@ -45,19 +45,6 @@ export default function BackToTop() {
           aria-label="Back to top"
         >
           <FaArrowUp className="w-5 h-5" />
-          
-          {/* Glow effect */}
-          <motion.div
-            className="absolute inset-0 rounded-full blur-lg opacity-50 -z-10 bg-gradient-to-r from-primary to-secondary"
-            animate={{
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
         </motion.button>
       )}
     </AnimatePresence>
