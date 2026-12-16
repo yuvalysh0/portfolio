@@ -7,7 +7,7 @@ const Hero = () => (
     className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pt-12 pb-20 md:px-8"
   >
     <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
-      <div className="flex flex-wrap gap-2.5">
+      <div className="hidden flex-wrap gap-2.5 sm:flex">
         <Chip color="bg-mint">
           <span className="mr-2 size-2 rounded-full bg-mint-deep" />
           Frontend Developer @ LSports
@@ -16,7 +16,7 @@ const Hero = () => (
       </div>
       <h1 className="font-display text-[44px] leading-[0.98] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[76px]">
         Hi, I&apos;m Yuval. I build{" "}
-        <span className="rounded-[18px] border-2 border-ink bg-accent px-3.5">
+        <span className="rounded-[18px] border-2 border-ink bg-accent px-3.5 whitespace-nowrap">
           real-time
         </span>{" "}
         interfaces that stay calm under pressure.
