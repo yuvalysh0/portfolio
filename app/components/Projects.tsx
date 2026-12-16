@@ -1,178 +1,88 @@
-"use client";
-import React, { useState } from "react";
-import { playfair } from "../../utils/fonts";
-import { projects } from "../../utils/projects";
+import Image from "next/image";
+import { featuredProject, workItems } from "@/utils/work";
+import Chip from "./Chip";
+import SectionHeading from "./SectionHeading";
 import AnimatedSection from "./layout/AnimatedSection";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 
-// Extract unique tags
-const allTags = Array.from(
-  new Set(projects.flatMap((project) => project.tags))
-).sort();
+const linkCardHover =
+  "transition-[translate,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_var(--color-ink)]";
 
-const Projects = () => {
-  const [selectedFilter, setSelectedFilter] = useState<string>("All");
-  
-  const filteredProjects = selectedFilter === "All" 
-    ? projects 
-    : projects.filter(project => project.tags.includes(selectedFilter));
+const Projects = () => (
+  <section id="work" className="border-y-2 border-ink bg-white">
+    <AnimatedSection className="mx-auto flex max-w-[1200px] flex-col gap-9 px-6 pt-24 pb-28 md:px-8">
+      <SectionHeading eyebrow="02 — Selected work" title="Things I've built" />
 
-  return (
-    <AnimatedSection
-      className="flex flex-col justify-center min-h-[70vh] lg:min-h-[80vh] p-10 md:pe-56"
-      id="projects"
-      variant="fadeUp"
-    >
-      <motion.h1
-        className={`text-4xl md:text-6xl font-bold mb-4 ${playfair.className}`}
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-50px", amount: 0.1 }}
-        transition={{ duration: 0.6 }}
+      <a
+        href={featuredProject.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`panel flex flex-wrap items-center gap-8 bg-blush p-6 md:p-8 ${linkCardHover}`}
       >
-        Key Projects.
-      </motion.h1>
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
+          <Chip className="self-start">{featuredProject.badge}</Chip>
+          <h3 className="font-display text-4xl leading-[1.05] font-extrabold md:text-[40px]">
+            {featuredProject.title}
+          </h3>
+          <p className="text-lg leading-[1.55] text-ink-soft">
+            {featuredProject.description}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {featuredProject.tags.map((tag) => (
+              <Chip key={tag}>{tag}</Chip>
+            ))}
+          </div>
+          <span className="text-[17px] font-bold">{featuredProject.cta}</span>
+        </div>
+        <Image
+          src={featuredProject.image.src}
+          alt={featuredProject.image.alt}
+          width={1708}
+          height={1267}
+          sizes="(min-width: 1024px) 560px, 90vw"
+          className="aspect-[4/3] w-full min-w-0 flex-[1_1_440px] rotate-[1.5deg] rounded-[20px] border-2 border-ink object-cover"
+        />
+      </a>
 
-      {/* Filter Buttons */}
-      <motion.div
-        className="flex flex-wrap gap-2 mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px", amount: 0.1 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-      >
-        {["All", ...allTags.slice(0, 6)].map((tag) => (
-          <motion.button
-            key={tag}
-            onClick={() => setSelectedFilter(tag)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-              selectedFilter === tag
-                ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg"
-                : "bg-base-200 text-base-content hover:bg-base-300"
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            {tag}
-          </motion.button>
-        ))}
-      </motion.div>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+        {workItems.map(({ eyebrow, title, description, tags, href, cta, color }) => {
+          const content = (
+            <>
+              <span className="eyebrow text-ink-soft">{eyebrow}</span>
+              <h3 className="font-display text-[26px] leading-[1.1] font-extrabold">
+                {title}
+              </h3>
+              <p className="leading-[1.55]">{description}</p>
+              {tags && (
+                <div className="mt-auto flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <Chip key={tag}>{tag}</Chip>
+                  ))}
+                </div>
+              )}
+              {cta && <span className="mt-auto font-bold">{cta}</span>}
+            </>
+          );
+          const className = `panel flex flex-col gap-3.5 p-7 ${color}`;
 
-      {/* Projects List with AnimatePresence for smooth filtering */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={selectedFilter}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.3 }}
-          className="space-y-6"
-        >
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              className="flex flex-col p-4 rounded-lg transition-colors hover:bg-base-200 border-l-4 border-transparent hover:border-primary"
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{
-                scale: 1.02,
-                transition: { type: "spring", stiffness: 300 },
-              }}
+          return href ? (
+            <a
+              key={title}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${className} ${linkCardHover}`}
             >
-              <motion.h2
-                className="text-xl md:text-2xl font-semibold mb-2"
-                whileHover={{ x: 5 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                {project.title}
-              </motion.h2>
-
-              <p className="text-md md:text-lg font-light mb-3">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tags.map((tag) => (
-                  <motion.span
-                    key={tag}
-                    className={`text-sm md:text-base px-3 py-1 rounded-full ${
-                      selectedFilter === tag
-                        ? "bg-gradient-to-r from-primary to-secondary text-white"
-                        : "bg-base-300 text-base-content"
-                    }`}
-                    whileHover={{
-                      scale: 1.1,
-                      rotate: [0, -2, 2, 0],
-                    }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {tag}
-                  </motion.span>
-                ))}
-              </div>
-
-              <div className="flex gap-4 items-center">
-                {project.githubUrl && (
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Link
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-outline btn-sm"
-                    >
-                      GitHub
-                    </Link>
-                  </motion.div>
-                )}
-                {project.youtubeUrl && (
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Link
-                      href={project.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-outline btn-sm"
-                    >
-                      Demo
-                    </Link>
-                  </motion.div>
-                )}
-                {project.url && (
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Link href={project.url} className="btn btn-outline btn-sm">
-                      View More
-                    </Link>
-                  </motion.div>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </AnimatePresence>
-
-      {/* No results message */}
-      {filteredProjects.length === 0 && (
-        <motion.p
-          className="text-center text-base-content/60 py-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          No projects found with selected filter.
-        </motion.p>
-      )}
+              {content}
+            </a>
+          ) : (
+            <div key={title} className={className}>
+              {content}
+            </div>
+          );
+        })}
+      </div>
     </AnimatedSection>
-  );
-};
+  </section>
+);
 
 export default Projects;

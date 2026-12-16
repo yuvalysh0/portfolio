@@ -1,6 +1,7 @@
 import React from "react";
 import ProjectTemplate from "@/app/components/ProjectTemplate";
 import { projects } from "@/utils/projects";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -78,9 +79,9 @@ const ProjectPage = async ({ params }: Props) => {
           <p className="text-base-content/70 mb-6">
             This project doesn&apos;t have a dedicated page yet.
           </p>
-          <a href="/" className="btn btn-primary">
+          <Link href="/" className="btn btn-primary">
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     );

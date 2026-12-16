@@ -1,3 +1,41 @@
-export const aboutMe = {
-  description: `Frontend developer with 4 years of experience. I'm passionate about creating intuitive user experiences and writing maintainable code.\n\nWhen I'm not debugging Angular components, you'll find me running or doing calisthenics. After recovering from ACL and meniscus surgery, I've found a new passion for bodyweight training and endurance running. I believe good software should feel effortless to use, even when the complexity underneath isn't.`,
-};
+export type HobbyIcon = "football" | "running" | "cat" | "coffee";
+
+export const hobbies: {
+  icon: HobbyIcon;
+  title: string;
+  description: string;
+  color: string;
+  tilt: string;
+}[] = [
+  {
+    icon: "football",
+    title: "Football",
+    description: "I play, and I bleed red for Hapoel Tel Aviv.",
+    color: "bg-blush",
+    tilt: "-rotate-1",
+  },
+  {
+    icon: "running",
+    title: "Running & CrossFit",
+    description:
+      "Came back from ACL and meniscus surgery stronger. Now chasing a faster 10K.",
+    color: "bg-mint",
+    tilt: "rotate-1",
+  },
+  {
+    icon: "cat",
+    title: "Cat parent × 2",
+    description:
+      "One senior QA cat and one kitten in training. Keyboard warming included.",
+    color: "bg-lilac",
+    tilt: "-rotate-[0.5deg]",
+  },
+  {
+    icon: "coffee",
+    title: "Coffee-powered",
+    description:
+      "8 AM cappuccino, every day, for 5 years. It wants a cut of my salary.",
+    color: "bg-butter",
+    tilt: "rotate-[1.2deg]",
+  },
+];

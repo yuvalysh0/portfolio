@@ -1,6 +1,5 @@
 "use client";
 import React, { useState } from "react";
-import { playfair } from "@/utils/fonts";
 import Link from "next/link";
 import Image from "next/image";
 import ImageModal from "@/app/components/ImageModal";
@@ -122,7 +121,7 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({ project }) => {
         transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <Link href="/" className={`text-2xl font-bold ${playfair.className}`}>
+          <Link href="/" className="text-2xl font-bold font-display">
             <motion.span
               className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
               whileHover={{ scale: 1.05 }}
@@ -166,7 +165,7 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({ project }) => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <motion.h1
-            className={`text-5xl md:text-6xl font-bold mb-6 ${playfair.className}`}
+            className="text-5xl md:text-6xl font-bold mb-6 font-display"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}

@@ -2,160 +2,108 @@
 
 @plugin "daisyui";
 
-/* Light Theme - Purple & Pink */
 @plugin "daisyui/theme" {
   name: "portfolio-light";
   default: true;
   color-scheme: "light";
-  
-  /* Backgrounds */
-  --color-base-100: oklch(98% 0.01 280);
-  --color-base-200: oklch(95% 0.015 285);
-  --color-base-300: oklch(90% 0.02 280);
-  --color-base-content: oklch(25% 0.02 280);
-  
-  /* Primary - Deep Purple */
-  --color-primary: oklch(55% 0.24 285);
-  --color-primary-content: oklch(98% 0.01 280);
-  
-  /* Secondary - Pink/Magenta */
-  --color-secondary: oklch(65% 0.25 330);
-  --color-secondary-content: oklch(98% 0.01 330);
-  
-  /* Accent - Electric Purple */
-  --color-accent: oklch(70% 0.22 310);
-  --color-accent-content: oklch(98% 0.01 310);
-  
-  /* Neutral */
-  --color-neutral: oklch(40% 0.02 280);
-  --color-neutral-content: oklch(95% 0.01 280);
-  
-  /* Semantic colors */
-  --color-info: oklch(60% 0.2 240);
-  --color-info-content: oklch(98% 0.01 240);
-  --color-success: oklch(60% 0.18 150);
-  --color-success-content: oklch(98% 0.01 150);
-  --color-warning: oklch(70% 0.2 60);
-  --color-warning-content: oklch(25% 0.02 60);
-  --color-error: oklch(60% 0.22 20);
-  --color-error-content: oklch(98% 0.01 20);
-  
-  /* UI Elements */
-  --radius-selector: 0.75rem;
-  --radius-field: 0.75rem;
-  --radius-box: 0.75rem;
+
+  --color-base-100: #fff5f8;
+  --color-base-200: #ffe1ec;
+  --color-base-300: #d9ccff;
+  --color-base-content: #2b2233;
+
+  --color-primary: #2b2233;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #6b3fd4;
+  --color-secondary-content: #ffffff;
+
+  /* Brand accent: the design also offers #C9B8FF, #8FDDB4 and #FFD54F */
+  --color-accent: #ff9ec4;
+  --color-accent-content: #2b2233;
+
+  --color-neutral: #2b2233;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #c9b8ff;
+  --color-info-content: #2b2233;
+  --color-success: #8fddb4;
+  --color-success-content: #2b2233;
+  --color-warning: #ffd54f;
+  --color-warning-content: #2b2233;
+  --color-error: #e5484d;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 999px;
+  --radius-field: 999px;
+  --radius-box: 1.75rem;
   --border: 2px;
 }
 
-/* Dark Theme - Purple & Pink */
-@plugin "daisyui/theme" {
-  name: "portfolio-dark";
-  color-scheme: "dark";
-  
-  /* Backgrounds */
-  --color-base-100: oklch(18% 0.03 280);
-  --color-base-200: oklch(15% 0.03 280);
-  --color-base-300: oklch(12% 0.03 280);
-  --color-base-content: oklch(92% 0.02 285);
-  
-  /* Primary - Vibrant Purple */
-  --color-primary: oklch(70% 0.28 285);
-  --color-primary-content: oklch(15% 0.03 280);
-  
-  /* Secondary - Hot Pink */
-  --color-secondary: oklch(75% 0.28 330);
-  --color-secondary-content: oklch(15% 0.03 330);
-  
-  /* Accent - Electric Purple */
-  --color-accent: oklch(80% 0.25 310);
-  --color-accent-content: oklch(15% 0.03 310);
-  
-  /* Neutral */
-  --color-neutral: oklch(30% 0.02 280);
-  --color-neutral-content: oklch(90% 0.02 285);
-  
-  /* Semantic colors */
-  --color-info: oklch(70% 0.22 240);
-  --color-info-content: oklch(15% 0.03 240);
-  --color-success: oklch(70% 0.2 150);
-  --color-success-content: oklch(15% 0.03 150);
-  --color-warning: oklch(80% 0.22 60);
-  --color-warning-content: oklch(15% 0.03 60);
-  --color-error: oklch(70% 0.24 20);
-  --color-error-content: oklch(15% 0.03 20);
-  
-  /* UI Elements */
-  --radius-selector: 0.75rem;
-  --radius-field: 0.75rem;
-  --radius-box: 0.75rem;
-  --border: 2px;
-}
-
-@utility text-balance {
-  text-wrap: balance;
+@theme inline {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 @theme {
-  --min-height-hero: calc(100vh - 4rem);
+  --color-ink: #2b2233;
+  --color-ink-soft: #4a4057;
+  --color-ink-muted: #6b5f7a;
+  --color-paper: #fff5f8;
+  --color-grape: #6b3fd4;
+
+  --color-blush: #ffe1ec;
+  --color-lilac: #d9ccff;
+  --color-lilac-strong: #c9b8ff;
+  --color-mint: #c9f2dc;
+  --color-mint-strong: #8fddb4;
+  --color-mint-deep: #1e8a55;
+  --color-butter: #ffe58f;
+  --color-butter-strong: #ffd54f;
+
+  --color-night: #3a3047;
+  --color-night-raised: #463a55;
+  --color-night-text: #d8d0e4;
+  --color-night-muted: #a99bbb;
+  --color-night-live: #8ff0b8;
 }
 
-/* Smooth scrolling */
+@utility panel {
+  border: 2px solid var(--color-ink);
+  border-radius: 28px;
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 html {
   scroll-behavior: smooth;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Light theme scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
-[data-theme="portfolio-light"] ::-webkit-scrollbar-track {
-  background: oklch(95% 0.015 285);
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
 }
 
-[data-theme="portfolio-light"] ::-webkit-scrollbar-thumb {
-  background: oklch(55% 0.24 285);
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
   border-radius: 5px;
 }
 
-[data-theme="portfolio-light"] ::-webkit-scrollbar-thumb:hover {
-  background: oklch(50% 0.24 285);
-}
-
-/* Dark theme scrollbar */
-[data-theme="portfolio-dark"] ::-webkit-scrollbar-track {
-  background: oklch(15% 0.03 280);
-}
-
-[data-theme="portfolio-dark"] ::-webkit-scrollbar-thumb {
-  background: oklch(70% 0.28 285);
-  border-radius: 5px;
-}
-
-[data-theme="portfolio-dark"] ::-webkit-scrollbar-thumb:hover {
-  background: oklch(75% 0.28 285);
-}
-
-/* Firefox scrollbar */
-[data-theme="portfolio-light"] * {
-  scrollbar-width: thin;
-  scrollbar-color: oklch(55% 0.24 285) oklch(95% 0.015 285);
-}
-
-[data-theme="portfolio-dark"] * {
-  scrollbar-width: thin;
-  scrollbar-color: oklch(70% 0.28 285) oklch(15% 0.03 280);
-}
-
-/* Theme transition */
 * {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: 0.2s;
-  transition-timing-function: ease-in-out;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink) var(--color-paper);
 }
 
-/* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -164,13 +112,4 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Gradient backgrounds for themes */
-[data-theme="portfolio-light"] .gradient-bg {
-  background: linear-gradient(135deg, oklch(98% 0.01 280) 0%, oklch(95% 0.015 285) 100%);
-}
-
-[data-theme="portfolio-dark"] .gradient-bg {
-  background: linear-gradient(135deg, oklch(18% 0.03 280) 0%, oklch(15% 0.03 280) 100%);
 }

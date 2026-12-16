@@ -1,8 +1,10 @@
+export const contactEmail = "yuvalysh@gmail.com";
+
+export const cvUrl =
+  "https://drive.google.com/file/d/149B5bTah7nQV3ir3-l-6wIT4dG5sRlCQ/view?usp=sharing";
+
 export const socialItems = [
-  {
-    link: "https://www.linkedin.com/in/yuvalshalom",
-    icon: "linkedin-in",
-  },
-  { link: "https://twitter.com/yuvalysh0", icon: "twitter" },
-  { link: "https://github.com/yuvalysh0", icon: "github" },
+  { label: "LinkedIn", link: "https://www.linkedin.com/in/yuvalshalom" },
+  { label: "GitHub", link: "https://github.com/yuvalysh0" },
+  { label: "X", link: "https://x.com/yuvalysh0" },
 ];

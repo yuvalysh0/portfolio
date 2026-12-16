@@ -1,109 +1,74 @@
-"use client";
-import React from "react";
-import { heroText } from "../../utils/heroText";
-import { playfair } from "../../utils/fonts";
-import { motion } from "framer-motion";
-import Wave from "./Wave";
+import Image from "next/image";
+import Chip from "./Chip";
 
-const Hero = () => {
-  const titleVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.25, 0.4, 0.25, 1],
-      },
-    },
-  };
+const Hero = () => (
+  <section
+    id="top"
+    className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pt-12 pb-20 md:px-8"
+  >
+    <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
+      <div className="flex flex-wrap gap-2.5">
+        <Chip color="bg-mint">
+          <span className="mr-2 size-2 rounded-full bg-mint-deep" />
+          Frontend Developer @ LSports
+        </Chip>
+        <Chip>5 yrs · Angular · TypeScript</Chip>
+      </div>
+      <h1 className="font-display text-[44px] leading-[0.98] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[76px]">
+        Hi, I&apos;m Yuval. I build{" "}
+        <span className="rounded-[18px] border-2 border-ink bg-accent px-3.5">
+          real-time
+        </span>{" "}
+        interfaces that stay calm under pressure.
+      </h1>
+      <p className="max-w-[560px] text-lg leading-[1.55] text-ink-soft md:text-xl">
+        Frontend developer working on DEFEND, a live risk-management platform.
+        I care about clean architecture, fast screens, and UIs people actually
+        enjoy using. Off the clock: football, running, and three very loud
+        kittens.
+      </p>
+      <div className="flex flex-wrap gap-3.5">
+        <a
+          href="#work"
+          className="rounded-full border-2 border-ink bg-ink px-7 py-4 text-[17px] font-bold text-white shadow-[4px_4px_0_var(--color-accent)]"
+        >
+          See my work
+        </a>
+        <a
+          href="#contact"
+          className="rounded-full border-2 border-ink bg-white px-7 py-4 text-[17px] font-bold hover:text-grape"
+        >
+          Say hi
+        </a>
+      </div>
+    </div>
 
-  const subtitleVariants = {
-    hidden: { opacity: 0, x: -30 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.6,
-        delay: 0.3,
-        ease: [0.25, 0.4, 0.25, 1],
-      },
-    },
-  };
-
-  const descriptionVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        delay: 0.5,
-      },
-    },
-  };
-
-  return (
-    <motion.section
-      className="relative flex flex-col md:justify-center min-h-[50vh] justify-center lg:min-h-hero p-10 md:pe-56 md:bg-inherit text-primary-contant text-center md:text-left"
-      id="home"
-      initial="hidden"
-      animate="visible"
-    >
-      <Wave className="text-primary absolute -top-2 left-0 w-full md:hidden" />
-
-      <motion.h1
-        className={`text-5xl md:text-8xl font-bold mb-2 z-30 ${playfair.className}`}
-        variants={titleVariants}
-      >
-        {heroText.title.split("").map((char, index) => (
-          <motion.span
-            key={index}
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: index * 0.05,
-              ease: [0.25, 0.4, 0.25, 1],
-            }}
-            className="inline-block"
-          >
-            {char === " " ? "\u00A0" : char}
-          </motion.span>
-        ))}
-      </motion.h1>
-
-      <motion.h2
-        className="text-xl md:text-2xl mb-4"
-        variants={subtitleVariants}
-      >
-        {heroText.subtitle}
-      </motion.h2>
-
-      <motion.p
-        className="text-lg md:text-xl font-light"
-        variants={descriptionVariants}
-      >
-        {heroText.description}
-      </motion.p>
-
-      {/* Animated gradient background */}
-      <motion.div
-        className="absolute inset-0 -z-10 opacity-20"
-        animate={{
-          background: [
-            "radial-gradient(circle at 20% 50%, oklch(70% 0.28 285) 0%, transparent 50%)",
-            "radial-gradient(circle at 80% 50%, oklch(75% 0.28 330) 0%, transparent 50%)",
-            "radial-gradient(circle at 20% 50%, oklch(70% 0.28 285) 0%, transparent 50%)",
-          ],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "linear",
-        }}
+    <div className="relative min-w-[280px] flex-[0_1_420px] p-6">
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 right-0 left-[30px] rounded-[48%_52%_44%_56%/52%_44%_56%_48%] border-2 border-ink bg-lilac"
       />
-    </motion.section>
-  );
-};
+      <Image
+        src="/assets/images/yuval-hero.jpg"
+        alt="Yuval Shalom"
+        width={1067}
+        height={1600}
+        sizes="(min-width: 1024px) 372px, 90vw"
+        loading="eager"
+        fetchPriority="high"
+        className="relative block aspect-[4/5] w-full rounded-[200px_200px_32px_32px] border-2 border-ink object-cover object-[50%_8%]"
+      />
+      <Chip
+        color="bg-accent"
+        className="absolute -right-3 bottom-[90px] rotate-6 shadow-[3px_3px_0_var(--color-ink)]"
+      >
+        Hapoel Tel Aviv ♥
+      </Chip>
+      <Chip className="absolute bottom-5 left-5 -rotate-3 shadow-[3px_3px_0_var(--color-ink)]">
+        10K runner
+      </Chip>
+    </div>
+  </section>
+);
 
 export default Hero;
