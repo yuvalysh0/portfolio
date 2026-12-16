@@ -1,0 +1,19 @@
+utils/socialItems.ts
+  s_bde1b77dcf08b0::t_038a6f1bb1baad 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "fe25c7ca17d6de4f095f98c1fdc77f3b9e60abff",
+  "prompts": {},
+  "sessions": {
+    "s_bde1b77dcf08b0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "79eabafa-bb30-4d15-9d0a-be44578aed0d",
+        "model": "auto-smart"
+      },
+      "human_author": "Yuval Shalom <yuval.s@lsports.eu>"
+    }
+  }
+}
