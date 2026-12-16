@@ -13,6 +13,8 @@ export const projects = [
     ],
     url: "/projects/1",
     youtubeUrl: "https://www.ligathaalx.com/",
+    metaDescription:
+      "Ligat Haal X is an interactive Israeli-football grid game built with Next.js, Prisma and Azure SQL, with server-side rendering and weekly cron jobs.",
     projectPage: {
       title: "Ligat Haal X, Interactive Grid",
       description:
@@ -97,3 +99,8 @@ export const projects = [
     youtubeUrl: "https://www.youtube.com/watch?v=burhfu39e-U&feature=youtu.be",
   },
 ];
+
+// Only projects with a case-study page get a route and a sitemap entry.
+export const publishedProjects = projects.filter(
+  (project) => project.projectPage
+);
