@@ -2,7 +2,7 @@
 
 # 🚀 Yuval Shalom - Portfolio
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?style=for-the-badge&logo=vercel)](https://vercel.com/)
@@ -15,11 +15,11 @@
 
 ## 📖 About
 
-A modern, performant, and fully responsive portfolio website showcasing my journey as a **Frontend Developer** with 4 years of experience. Built with cutting-edge web technologies, this portfolio demonstrates my expertise in React, Angular, TypeScript, and modern web development practices.
+A modern, performant, and fully responsive portfolio website showcasing my journey as a **Frontend Developer** with 5 years of experience. Built with cutting-edge web technologies, this portfolio demonstrates my expertise in React, Angular, TypeScript, and modern web development practices.
 
 **Key Highlights:**
 
-- ⚡ **Lightning-fast** performance with Next.js 14 App Router
+- ⚡ **Lightning-fast** performance with Next.js 16 App Router
 - 🎨 **Beautiful animations** powered by Framer Motion
 - 📱 **Fully responsive** design across all devices
 - 🌙 **Dark mode** support with theme persistence
@@ -89,9 +89,9 @@ A modern, performant, and fully responsive portfolio website showcasing my journ
 
 ### **Core**
 
-- **[Next.js 14](https://nextjs.org/)** - React framework with App Router
+- **[Next.js 16](https://nextjs.org/)** - React framework with App Router
 - **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
-- **[React 18](https://react.dev/)** - UI library
+- **[React 19](https://react.dev/)** - UI library
 
 ### **Styling**
 

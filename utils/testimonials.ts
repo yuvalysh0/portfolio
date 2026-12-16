@@ -32,7 +32,7 @@ export const testimonials: Testimonial[] = [
     name: "Coffee Machine",
     role: "Daily Motivation Provider",
     avatar: "☕",
-    text: "We've been working together since 6 AM every day for the past 4 years. She literally cannot function without me. I've powered more features than her IDE. Basically, I deserve part of her salary.",
+    text: "We've been working together since 6 AM every day for the past 5 years. She literally cannot function without me. I've powered more features than her IDE. Basically, I deserve part of her salary.",
     rating: 5,
   },
   {

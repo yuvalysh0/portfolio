@@ -8,7 +8,7 @@ export interface Statistic {
 export const statistics: Statistic[] = [
   {
     iconType: "clock",
-    value: 4,
+    value: 5,
     suffix: "+",
     label: "Years Experience",
   },

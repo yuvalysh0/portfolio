@@ -15,7 +15,7 @@ export default function Home() {
     name: "Yuval Shalom",
     jobTitle: "Frontend Developer",
     description:
-      "Frontend Developer with 4 years of experience building sports data dashboards, payment systems, and web applications.",
+      "Frontend Developer with 5 years of experience building real-time risk-management platforms, sports data dashboards, and web applications.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com",
     image: `${
       process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com"
@@ -31,6 +31,11 @@ export default function Home() {
       "React",
       "TypeScript",
       "JavaScript",
+      "NgRx",
+      "RxJS",
+      "Nx Monorepo",
+      "Frontend Architecture",
+      "Real-time Data Applications",
       "Sports Data Visualization",
       "Web Development",
     ],

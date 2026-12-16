@@ -7,12 +7,15 @@ import EasterEggs from "./components/EasterEggs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://yuvalshalom.com"
+  ),
   title: {
     default: "Yuval Shalom - Frontend Developer",
     template: "%s | Yuval Shalom",
   },
   description:
-    "Frontend Developer with 4 years of experience building sports data dashboards, payment systems, and web applications. Specialized in Angular, React, and modern web technologies.",
+    "Frontend Developer with 5 years of experience building sports data dashboards, payment systems, and web applications. Specialized in Angular, NgRx, React, and real-time data applications.",
   keywords: [
     "Frontend Developer",
     "Angular Developer",

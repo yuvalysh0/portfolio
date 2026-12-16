@@ -2,11 +2,11 @@
 import React from "react";
 import { heroText } from "../../utils/heroText";
 import { playfair } from "../../utils/fonts";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Wave from "./Wave";
 
 const Hero = () => {
-  const titleVariants = {
+  const titleVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
       opacity: 1,
@@ -18,7 +18,7 @@ const Hero = () => {
     },
   };
 
-  const subtitleVariants = {
+  const subtitleVariants: Variants = {
     hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
@@ -31,7 +31,7 @@ const Hero = () => {
     },
   };
 
-  const descriptionVariants = {
+  const descriptionVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
