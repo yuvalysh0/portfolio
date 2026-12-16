@@ -1,0 +1,40 @@
+utils/site.ts
+  s_bde1b77dcf08b0::t_65aad3ab650f37 12-20
+  s_bde1b77dcf08b0::t_3730273eb768bd 1-11
+app/twitter-image.alt.txt
+  s_bde1b77dcf08b0::t_6f6905b18c7bf3 1
+app/sitemap.ts
+  s_bde1b77dcf08b0::t_39cc489c358336 1-3,6-10
+app/projects/[id]/page.tsx
+  s_bde1b77dcf08b0::t_65aad3ab650f37 4,46,52
+  s_bde1b77dcf08b0::t_3d9b8c72791573 33,43,51
+  s_bde1b77dcf08b0::t_b719e3a6e2ca08 3,8,11,22,40,45,59,61
+app/opengraph-image.alt.txt
+  s_bde1b77dcf08b0::t_6f6905b18c7bf3 1
+utils/projects.ts
+  s_bde1b77dcf08b0::t_3d9b8c72791573 16-17,102-106
+app/robots.ts
+  s_bde1b77dcf08b0::t_dd274eecc74d3e 1-9
+app/layout.tsx
+  s_bde1b77dcf08b0::t_82886e877b29aa 5-16,19,21-22,24
+  s_bde1b77dcf08b0::t_d3906b0ba00a5f 39-42,46-48
+app/page.tsx
+  s_bde1b77dcf08b0::t_368a83568c9e6a 10-15,18,20-21,23-25,51-62
+  s_bde1b77dcf08b0::t_fc9dcf0a717e93 63-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "faf2fb0e524d02b50e61b561029e032e88a4de70",
+  "prompts": {},
+  "sessions": {
+    "s_bde1b77dcf08b0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "79eabafa-bb30-4d15-9d0a-be44578aed0d",
+        "model": "auto-smart"
+      },
+      "human_author": "Yuval Shalom <yuval.s@lsports.eu>"
+    }
+  }
+}
